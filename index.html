@@ -1,525 +1,177 @@
 <!DOCTYPE html>
 <html lang="uk">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Античний архітектор: Відновлення Акрополя</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Античний архітектор: Велике будівництво</title>
 <style>
-  * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-  body {
-    background: radial-gradient(circle at top, #16213e 0%, #090d16 100%);
-    color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 16px;
-  }
-  h1 {
-    font-size: 1.65rem;
-    color: #ffd166;
-    text-shadow: 0 2px 12px rgba(255, 209, 102, 0.35);
-    margin-bottom: 12px;
-    text-align: center;
-  }
-  .game-wrapper {
-    width: 100%;
-    max-width: 900px;
-    border-radius: 14px;
-    overflow: hidden;
-    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.65);
-    border: 1px solid #2b3a5e;
-    background: #111827;
-  }
-  .hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    background: #1a243b;
-    padding: 12px 20px;
-    border-bottom: 1px solid #2b3a5e;
-    font-weight: 700;
-    font-size: 1.05rem;
-  }
-  .hud-stage { color: #4ecdc4; }
-  .hud-score { color: #ffd166; }
-  .task-banner {
-    background: #222f4d;
-    color: #ffffff;
-    text-align: center;
-    padding: 11px 15px;
-    font-size: 1rem;
-    font-weight: 600;
-    border-bottom: 1px solid #2b3a5e;
-  }
-  canvas {
-    display: block;
-    width: 100%;
-    height: auto;
-    cursor: pointer;
-    background: #0f1626;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    background: #1a243b;
-    padding: 14px;
-    border-top: 1px solid #2b3a5e;
-  }
-  button {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    font-weight: 700;
-    font-size: 0.92rem;
-    cursor: pointer;
-    transition: all 0.18s ease;
-  }
-  button:hover { transform: translateY(-2px); }
-  button:active { transform: translateY(0); }
-  .btn-style { background: #283655; color: #e2e8f0; border: 2px solid transparent; }
-  .btn-style.active {
-    background: #1d3b42;
-    color: #4ecdc4;
-    border-color: #4ecdc4;
-    box-shadow: 0 0 12px rgba(78, 205, 196, 0.35);
-  }
-  .btn-auto { background: #2a6f4b; color: #e8f8f0; }
-  .btn-auto:hover { background: #34875c; }
-  .btn-reset { background: #8c2727; color: #ffe5e5; }
-  .btn-reset:hover { background: #a83232; }
-  .fact-box {
-    width: 100%;
-    max-width: 900px;
-    margin-top: 12px;
-    background: rgba(26, 36, 59, 0.9);
-    border-left: 4px solid #ffd166;
-    padding: 12px 16px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    color: #cbd5e1;
-    line-height: 1.4;
-  }
+body{margin:0;background:#111726;color:#fff;font-family:Georgia,serif;text-align:center}
+main{max-width:900px;margin:auto;padding:8px}
+h1{color:#f5e6ab;font-size:clamp(20px,4vw,32px);margin:8px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center}
+button{font:inherit;padding:8px 14px;border:2px solid #76b5b0;border-radius:6px;background:none;color:#fff;cursor:pointer}
+button[aria-pressed=true]{background:#76b5b0;color:#111726}
+#task{min-height:2.8em;font-weight:bold}
+#fact{min-height:3em;color:#cfd8dc;font-style:italic}
+svg{width:100%;height:auto;touch-action:manipulation;cursor:pointer}
+.in{animation:rise .7s cubic-bezier(.2,1.5,.4,1) both;transform-box:fill-box;transform-origin:center bottom}
+@keyframes rise{from{opacity:0;transform:translateY(-60px) scale(.6,.2)}}
+.grow{animation:grow .9s ease-out both;transform-box:fill-box;transform-origin:bottom}
+@keyframes grow{from{transform:scaleY(0)}}
+.hint{fill:#f0c419;animation:pulse 1s infinite alternate}
+@keyframes pulse{to{opacity:.3}}
+.flame{animation:fl .25s infinite alternate;transform-box:fill-box;transform-origin:bottom}
+@keyframes fl{to{transform:scale(.85,1.2)}}
+.star{animation:pulse 2s infinite alternate}
+.fw{animation:boom 1.6s ease-out infinite both;transform-box:fill-box;transform-origin:center}
+@keyframes boom{from{transform:scale(0)}70%{opacity:1}to{transform:scale(1.4);opacity:0}}
 </style>
 </head>
 <body>
-<h1>🏛️ Античний архітектор: Відновлення Акрополя</h1>
-<div class="game-wrapper">
-  <div class="hud">
-    <div class="hud-stage" id="hudStage">Етап: 1 / 5</div>
-    <div class="hud-score" id="hudScore">Бали: 0</div>
-  </div>
-  <div class="task-banner" id="taskBanner">Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!</div>
-  <canvas id="gameCanvas" width="900" height="500"></canvas>
-  <div class="controls">
-    <button class="btn-style active" id="btnStyle1" onclick="setStyle(1)">1. Доричний ордер</button>
-    <button class="btn-style" id="btnStyle2" onclick="setStyle(2)">2. Іонічний ордер</button>
-    <button class="btn-style" id="btnStyle3" onclick="setStyle(3)">3. Коринфський ордер</button>
-    <button class="btn-auto" onclick="nextStepAuto()">⚡ Зробити наступний крок</button>
-    <button class="btn-reset" onclick="resetGame()">🔄 Почати заново</button>
-  </div>
-</div>
-<div class="fact-box" id="factBox"><strong>Історична довідка:</strong> Давньогрецькі храми будували за законами суворої симетрії та золотого перетину.</div>
+<main>
+<h1>Античний архітектор</h1>
+<div class="bar"><span id="score"></span><button data-s="1">1 Доричний</button><button data-s="2">2 Іонічний</button><button data-s="3">3 Коринфський</button><button id="reset">Нова гра (R)</button></div>
+<p id="task" aria-live="polite"></p>
+<svg id="s" viewBox="-450 -340 900 560"></svg>
+<p id="fact"></p>
+</main>
 <script>
+const $=id=>document.getElementById(id), svg=$('s'), X=[-250,-150,-50,50,150,250];
+let score,style=1,stage,step,cols,done,hints;
 
-var canvas = document.getElementById("gameCanvas");
-var ctx = canvas.getContext("2d");
-
-var score = 0;
-var colStyle = 1;
-var stage = 1;
-var foundationStep = 0;
-var colPositions =;
-var builtCols =;
-var decorLeft = false;
-var decorRight = false;
-var torchLeft = false;
-var torchRight = false;
-var stars = [];
-var particles = [];
-var fireworks = [];
-
-var facts = {
-  1: "Стилобат — ступінчаста кам'яна основа храму, що захищала споруду від вологи.",
-  2: "Колони тримали вагу даху. Їх робили з легким потовщенням посередині для візуальної гармонії.",
-  3: "Фронтон — трикутний щипець даху, який прикрашали барельєфами та скульптурами богів.",
-  4: "Акротерії — декоративні статуї на кутах фронтону, що завершували силует храму.",
-  5: "Священні жаровні біля входу освітлювали храм уночі та створювали урочисту атмосферу свята."
-};
-
-function initStars() {
-  stars = [];
-  for (var i = 0; i < 70; i++) {
-    stars.push({
-      x: Math.random() * 900,
-      y: Math.random() * 360,
-      r: Math.random() * 1.8 + 0.6,
-      phase: Math.random() * Math.PI * 2
-    });
-  }
+function el(tag,attr,parent){
+  const e=document.createElementNS('http://www.w3.org/2000/svg',tag);
+  for(const k in attr)e.setAttribute(k,attr[k]);
+  parent.appendChild(e);return e;
 }
+// координати як у turtle: вісь y дивиться вгору
+const R=(g,x,y,w,h,f)=>el('rect',{x,y:-y-h,width:w,height:h,fill:f,stroke:'#7a7267'},g);
+const C=(g,x,y,r,f)=>el('circle',{cx:x,cy:-y,r,fill:f},g);
+const group=(cls='in',p=svg)=>el('g',{class:cls},p);
+const mark=(x,y,w,h)=>R(hints,x,y,w,h,'').setAttribute('class','hint');
 
-function addDust(x, y, color) {
-  for (var i = 0; i < 14; i++) {
-    particles.push({
-      x: x + (Math.random() - 0.5) * 40,
-      y: y,
-      vx: (Math.random() - 0.5) * 3,
-      vy: -Math.random() * 2.5 - 0.5,
-      life: 30,
-      color: color || "#ffd166"
-    });
-  }
+function say(task,fact){
+  $('task').textContent=task;
+  if(fact!==undefined)$('fact').textContent=fact?'Історична довідка: '+fact:'';
+  $('score').textContent=`Етап: ${Math.min(stage,5)}/5, бали: ${score}`;
 }
-
-function setStyle(s) {
-  colStyle = s;
-  document.getElementById("btnStyle1").classList.toggle("active", s === 1);
-  document.getElementById("btnStyle2").classList.toggle("active", s === 2);
-  document.getElementById("btnStyle3").classList.toggle("active", s === 3);
-  var names = { 1: "Доричний", 2: "Іонічний", 3: "Коринфський" };
-  updateUI("Обрано " + names[s] + " ордер! Клікай по підсвічених зонах або тисни «Зробити наступний крок».");
+function setStyle(n){
+  style=n;
+  document.querySelectorAll('[data-s]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.s==n));
 }
-
-function updateUI(taskText, factStage) {
-  document.getElementById("hudStage").textContent = stage <= 5 ? "Етап: " + stage + " / 5" : "Етап: Завершено!";
-  document.getElementById("hudScore").textContent = "Бали: " + score;
-  document.getElementById("taskBanner").textContent = taskText;
-  if (factStage && facts[factStage]) {
-    document.getElementById("factBox").innerHTML = "<strong>Історична довідка:</strong> " + facts[factStage];
+function reset(){
+  svg.innerHTML='';score=0;stage=1;step=0;cols=[];done={};
+  for(let i=0;i<60;i++){
+    const s=C(svg,Math.random()*860-430,Math.random()*360-40,Math.random()+1,'#fff5cc');
+    s.setAttribute('class','star');s.style.animationDelay=Math.random()*2+'s';
   }
+  C(svg,340,220,35,'#f5e6ab');C(svg,325,230,32,'#111726');
+  R(svg,-450,-340,900,120,'#1d3325');
+  hints=group('');
+  mark(-340,-220,680,10);
+  setStyle(style);
+  say('Етап 1: клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!','');
 }
-
-function drawRect(x, y, w, h, fill, stroke) {
-  ctx.fillStyle = fill;
-  ctx.fillRect(x, y, w, h);
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
-    ctx.strokeRect(x, y, w, h);
-  }
+function column(x){
+  const [main,det,acc]=[['#f7f3e8','#dfd7c8','#bfb6a4'],['#fdf8e7','#f2d16b','#c99e26'],['#f2f7f6','#76b5b0','#488580']][style-1];
+  const g=group('grow'),y=-166;
+  R(g,x-24,y,48,12,det);R(g,x-17,y+12,34,175,main);
+  for(const d of[-9,0,9])el('line',{x1:x+d,x2:x+d,y1:-y-18,y2:-y-180,stroke:acc},g);
+  R(g,x-22,y+187,44,10,det);R(g,x-27,y+197,54,9,main);
+  if(style==2)for(const d of[-22,22])C(g,x+d,y+192,6,det).setAttribute('stroke',acc);
+  if(style==3)for(const d of[-14,0,14])C(g,x+d,y+192,4,det).setAttribute('stroke',acc);
 }
-
-function drawGlowMarker(x, y, w, h) {
-  var pulse = 0.5 + 0.5 * Math.sin(Date.now() / 200);
-  ctx.save();
-  ctx.shadowColor = "#ffd166";
-  ctx.shadowBlur = 10 + pulse * 8;
-  drawRect(x, y, w, h, "#ffd166", "#f59e0b");
-  ctx.restore();
+function roof(){
+  const g=group();
+  R(g,-305,40,610,24,'#e6dec8');R(g,-315,64,630,12,'#dfd7c8');
+  el('polygon',{points:'-325,-76 0,-175 325,-76',fill:'#f7f3e8',stroke:'#7a7267'},g);
+  el('polygon',{points:'-275,-82 0,-158 275,-82',fill:'#dfd7c8',stroke:'#bfb6a4'},g);
+  R(g,-335,76,20,10,'#f0c419');R(g,315,76,20,10,'#f0c419');
 }
-
-function drawCircle(x, y, r, fill, stroke) {
-  ctx.beginPath();
-  ctx.arc(x, y, r, 0, Math.PI * 2);
-  ctx.fillStyle = fill;
-  ctx.fill();
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
+function statue(k){ // k: -1 ліворуч, 1 праворуч
+  const g=group(),gold='#f2d16b';
+  R(g,325*k-8,86,16,28,gold);C(g,325*k,122,8,gold);C(g,90*k,105,14,gold);
+  if(k==1)C(g,0,118,20,gold);
 }
-
-function drawColumn(x, style) {
-  var y0 = 376;
-  var mainC = "#f7f3e8", detC = "#dfd7c8", accC = "#bfb6a4";
-  if (style === 2) { mainC = "#fdf8e7"; detC = "#f2d16b"; accC = "#c99e26"; }
-  if (style === 3) { mainC = "#f2f7f6"; detC = "#4ecdc4"; accC = "#2b8a83"; }
-
-  drawRect(x - 24, y0 - 12, 48, 12, detC, "#7a7267");
-  drawRect(x - 17, y0 - 177, 34, 165, mainC, "#7a7267");
-
-  ctx.strokeStyle = accC;
-  ctx.lineWidth = 1.5;
-  var offsets = [-9, 0, 9];
-  for (var i = 0; i < offsets.length; i++) {
-    ctx.beginPath();
-    ctx.moveTo(x + offsets[i], y0 - 18);
-    ctx.lineTo(x + offsets[i], y0 - 170);
-    ctx.stroke();
-  }
-
-  drawRect(x - 22, y0 - 187, 44, 10, detC, "#7a7267");
-  drawRect(x - 27, y0 - 196, 54, 9, mainC, "#7a7267");
-
-  if (style === 2) {
-    drawCircle(x - 22, y0 - 182, 6, detC, accC);
-    drawCircle(x + 22, y0 - 182, 6, detC, accC);
-  } else if (style === 3) {
-    drawCircle(x - 14, y0 - 182, 4, detC, accC);
-    drawCircle(x, y0 - 182, 4, detC, accC);
-    drawCircle(x + 14, y0 - 182, 4, detC, accC);
-  }
+function torch(x){
+  const g=group();
+  R(g,x-15,-220,30,12,'#8c8275');R(g,x-8,-208,16,38,'#a69b8d');R(g,x-18,-170,36,10,'#d4a017');
+  const f=group('flame',g);C(f,x,-150,13,'#ff595e');C(f,x,-152,8,'#ffca3a');
 }
-
-function drawRoof() {
-  var yTop = 180;
-  drawRect(145, yTop - 24, 610, 24, "#e6dec8", "#7a7267");
-  drawRect(135, yTop - 36, 630, 12, "#dfd7c8", "#7a7267");
-
-  ctx.beginPath();
-  ctx.moveTo(125, yTop - 36);
-  ctx.lineTo(450, yTop - 130);
-  ctx.lineTo(775, yTop - 36);
-  ctx.closePath();
-  ctx.fillStyle = "#f7f3e8";
-  ctx.fill();
-  ctx.strokeStyle = "#7a7267";
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(175, yTop - 42);
-  ctx.lineTo(450, yTop - 114);
-  ctx.lineTo(725, yTop - 42);
-  ctx.closePath();
-  ctx.fillStyle = "#dfd7c8";
-  ctx.fill();
-  ctx.strokeStyle = "#bfb6a4";
-  ctx.stroke();
-}
-
-function drawDecor(side) {
-  var yTop = 180;
-  if (side === "left") {
-    drawRect(117, yTop - 74, 16, 28, "#f2d16b", "#9e7b19");
-    drawCircle(125, yTop - 82, 8, "#f2d16b", "#9e7b19");
-    drawCircle(360, yTop - 65, 14, "#f2d16b", "#9e7b19");
-  } else {
-    drawRect(767, yTop - 74, 16, 28, "#f2d16b", "#9e7b19");
-    drawCircle(775, yTop - 82, 8, "#f2d16b", "#9e7b19");
-    drawCircle(540, yTop - 65, 14, "#f2d16b", "#9e7b19");
-    drawCircle(450, yTop - 76, 20, "#f2d16b", "#9e7b19");
-  }
-}
-
-function drawTorch(x) {
-  var yBase = 430;
-  drawRect(x - 15, yBase - 12, 30, 12, "#8c8275", "#5c544b");
-  drawRect(x - 8, yBase - 50, 16, 38, "#a69b8d", "#5c544b");
-  drawRect(x - 18, yBase - 60, 36, 10, "#d4a017", "#8a6608");
-
-  var flicker = Math.sin(Date.now() / 90) * 2.5;
-  ctx.save();
-  ctx.shadowColor = "#ff595e";
-  ctx.shadowBlur = 16;
-  drawCircle(x, yBase - 72 + flicker, 14, "#ff595e", null);
-  drawCircle(x, yBase - 70 + flicker, 8, "#ffd166", null);
-  ctx.restore();
-}
-
-function spawnFireworks() {
-  var colors = ["#ff595e", "#ffd166", "#06d6a0", "#4cc9f0", "#f77f00", "#c77dff"];
-  for (var i = 0; i < 9; i++) {
-    fireworks.push({
-      x: 110 + Math.random() * 680,
-      y: 35 + Math.random() * 130,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: 24 + Math.random() * 18
-    });
-  }
-}
-
-function render() {
-  ctx.clearRect(0, 0, 900, 500);
-
-  for (var i = 0; i < stars.length; i++) {
-    var s = stars[i];
-    var alpha = 0.4 + 0.6 * Math.abs(Math.sin(Date.now() / 700 + s.phase));
-    ctx.fillStyle = "rgba(255, 245, 204, " + alpha + ")";
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
-  }
-
-  drawCircle(800, 75, 30, "#f5e6ab", null);
-  drawCircle(786, 65, 27, "#0f1626", null);
-
-  ctx.fillStyle = "#162920";
-  ctx.beginPath();
-  ctx.arc(220, 460, 260, Math.PI, 0);
-  ctx.arc(680, 460, 280, Math.PI, 0);
-  ctx.fill();
-
-  drawRect(0, 430, 900, 70, "#1d3528", null);
-
-  if (foundationStep === 0) drawGlowMarker(110, 420, 680, 10);
-  if (foundationStep >= 1) {
-    drawRect(110, 412, 680, 18, "#cfc6b8", "#7a7267");
-    if (foundationStep === 1) drawGlowMarker(130, 404, 640, 8);
-  }
-  if (foundationStep >= 2) {
-    drawRect(130, 394, 640, 18, "#dfd7c8", "#7a7267");
-    if (foundationStep === 2) drawGlowMarker(150, 386, 600, 8);
-  }
-  if (foundationStep >= 3) {
-    drawRect(150, 376, 600, 18, "#ede6d6", "#7a7267");
-    if (stage === 2) {
-      for (var c = 0; c < colPositions.length; c++) {
-        if (builtCols[c] === 0) drawGlowMarker(colPositions[c] - 18, 368, 36, 8);
-      }
-    }
-  }
-
-  for (var b = 0; b < builtCols.length; b++) {
-    if (builtCols[b] > 0) drawColumn(colPositions[b], builtCols[b]);
-  }
-
-  if (stage === 3) drawGlowMarker(170, 170, 560, 10);
-  if (stage >= 4) {
-    drawRoof();
-    if (stage === 4) {
-      if (!decorLeft) drawGlowMarker(115, 134, 20, 10);
-      if (!decorRight) drawGlowMarker(765, 134, 20, 10);
-    }
-  }
-  if (decorLeft) drawDecor("left");
-  if (decorRight) drawDecor("right");
-
-  if (stage === 5) {
-    if (!torchLeft) drawGlowMarker(55, 420, 20, 10);
-    if (!torchRight) drawGlowMarker(825, 420, 20, 10);
-  }
-  if (torchLeft) drawTorch(65);
-  if (torchRight) drawTorch(835);
-
-  for (var p = particles.length - 1; p >= 0; p--) {
-    var pt = particles[p];
-    pt.x += pt.vx;
-    pt.y += pt.vy;
-    pt.life--;
-    ctx.fillStyle = pt.color;
-    ctx.fillRect(pt.x, pt.y, 4, 4);
-    if (pt.life <= 0) particles.splice(p, 1);
-  }
-
-  for (var f = 0; f < fireworks.length; f++) {
-    var fw = fireworks[f];
-    ctx.strokeStyle = fw.color;
-    ctx.lineWidth = 2;
-    for (var a = 0; a < 360; a += 30) {
-      var rad = (a * Math.PI) / 180;
-      ctx.beginPath();
-      ctx.moveTo(fw.x, fw.y);
-      ctx.lineTo(fw.x + Math.cos(rad) * fw.size, fw.y + Math.sin(rad) * fw.size);
-      ctx.stroke();
-    }
-  }
-
-  requestAnimationFrame(render);
-}
-
-function handleAction(x, y) {
-  if (stage === 1 && x >= 100 && x <= 800 && y >= 360 && y <= 450) {
-    foundationStep++;
-    score += 50;
-    addDust(x, 410, "#ede6d6");
-    if (foundationStep < 3) {
-      updateUI("Чудово! Укладено сходинку " + foundationStep + " з 3. Клікни ще раз!");
-    } else {
-      stage = 2;
-      updateUI("Етап 2: Обирай стиль кнопками нижче і клікай по золотих мітках для колон!", 1);
-    }
-  } else if (stage === 2) {
-    for (var i = 0; i < colPositions.length; i++) {
-      if (builtCols[i] === 0 && Math.abs(x - colPositions[i]) < 40 && y >= 170 && y <= 390) {
-        builtCols[i] = colStyle;
-        score += 100;
-        addDust(colPositions[i], 360, "#ffd166");
-        var left = builtCols.filter(function(val) { return val === 0; }).length;
-        if (left > 0) {
-          updateUI("Колону встановлено! Залишилось: " + left);
-        } else {
-          stage = 3;
-          updateUI("Етап 3: Клікни по золотій балці над колонами, щоб звести фронтон!", 2);
-        }
-        return;
-      }
-    }
-  } else if (stage === 3 && x >= 140 && x <= 760 && y >= 60 && y <= 200) {
-    score += 250;
-    stage = 4;
-    addDust(450, 160, "#f7f3e8");
-    updateUI("Етап 4: Клікни по золотих мітках на краях даху, щоб поставити статуї!", 3);
-  } else if (stage === 4) {
-    if (!decorLeft && x >= 85 && x <= 175 && y >= 85 && y <= 175) {
-      decorLeft = true;
-      score += 150;
-      addDust(125, 130, "#ffd166");
-    } else if (!decorRight && x >= 725 && x <= 815 && y >= 85 && y <= 175) {
-      decorRight = true;
-      score += 150;
-      addDust(775, 130, "#ffd166");
-    }
-    if (decorLeft && decorRight) {
-      stage = 5;
-      updateUI("Етап 5: Запали священні факели по краях храму (клікни по золотих мітках внизу)!", 4);
-    } else if (decorLeft || decorRight) {
-      updateUI("Одну статую встановлено! Клікни на інший край даху.");
-    }
-  } else if (stage === 5) {
-    if (!torchLeft && x >= 25 && x <= 105 && y >= 350 && y <= 450) {
-      torchLeft = true;
-      score += 150;
-      addDust(65, 380, "#ff595e");
-    } else if (!torchRight && x >= 795 && x <= 875 && y >= 350 && y <= 450) {
-      torchRight = true;
-      score += 150;
-      addDust(835, 380, "#ff595e");
-    }
-    if (torchLeft && torchRight) {
-      stage = 6;
-      score += 300;
-      spawnFireworks();
-      updateUI("🎉 ПЕРЕМОГА! Храм Акрополя велично відновлено! Натисни «Почати заново» для нової гри.", 5);
-    } else if (torchLeft || torchRight) {
-      updateUI("Один факел горить! Запали другий з іншого боку храму.");
+function fireworks(){
+  const colors=['#ff595e','#ffca3a','#8ac926','#1982c4','#ff924c','#c77dff'];
+  for(let i=0;i<10;i++){
+    const g=group('fw'),x=Math.random()*760-380,y=-(Math.random()*120+180);
+    g.style.animationDelay=Math.random()*1.5+'s';
+    for(let a=0;a<12;a++){
+      const t=a*Math.PI/6;
+      el('line',{x1:x+8*Math.cos(t),y1:y+8*Math.sin(t),x2:x+38*Math.cos(t),y2:y+38*Math.sin(t),stroke:colors[i%6],'stroke-width':3},g);
     }
   }
 }
-
-function nextStepAuto() {
-  if (stage === 1) handleAction(450, 410);
-  else if (stage === 2) {
-    var idx = builtCols.indexOf(0);
-    if (idx !== -1) handleAction(colPositions[idx], 300);
-  } else if (stage === 3) handleAction(450, 150);
-  else if (stage === 4) {
-    if (!decorLeft) handleAction(125, 135);
-    else if (!decorRight) handleAction(775, 135);
-  } else if (stage === 5) {
-    if (!torchLeft) handleAction(65, 410);
-    else if (!torchRight) handleAction(835, 410);
+function click(x,y){
+  if(stage==1){
+    if(Math.abs(x)>350||y<-230||y>-150)return;
+    step++;score+=50;
+    const g=group(),w=720-40*step,b=-238+18*step;
+    R(g,-w/2,b,w,18,['#cfc6b8','#dfd7c8','#ede6d6'][step-1]);
+    hints.innerHTML='';
+    if(step<3){
+      R(g,-w/2+20,b+18,w-40,8,'#f0c419');
+      mark(-w/2+20,b+18,w-40,8);
+      say(`Чудово! Укладено сходинку ${step} з 3. Клікни ще раз!`);
+    }else{
+      stage=2;X.forEach(c=>mark(c-18,-166,36,8));
+      say('Етап 2: обирай стиль (1, 2, 3) і клікай по жовтих мітках для колон!','Стилобат — ступінчаста основа храму, що захищала будівлю від вологи.');
+    }
+  }else if(stage==2){
+    const i=X.findIndex((c,i)=>!cols[i]&&Math.abs(x-c)<38&&y>=-180&&y<=60);
+    if(i<0)return;
+    cols[i]=true;column(X[i]);score+=100;
+    const left=6-cols.filter(Boolean).length;
+    hints.innerHTML='';X.forEach((c,i)=>cols[i]||mark(c-18,-166,36,8));
+    if(left)return say(`Колону встановлено! Залишилось: ${left}`);
+    stage=3;mark(-280,42,560,10);
+    say('Етап 3: клікни по жовтій балці над колонами, щоб звести фронтон!','Колони тримали вагу даху. Їх робили з легким потовщенням посередині для краси.');
+  }else if(stage==3){
+    if(Math.abs(x)>310||y<20||y>180)return;
+    hints.innerHTML='';roof();score+=250;stage=4;
+    mark(-335,76,20,10);mark(315,76,20,10);
+    say('Етап 4: клікни по лівому та правому краях даху, щоб поставити статуї!','Фронтон — трикутний щипець даху, який зазвичай прикрашали скульптурами богів.');
+  }else if(stage==4||stage==5){
+    const st=stage==4;
+    const inY=st?y>=60&&y<=140:y>=-230&&y<=-120;
+    const k=x<0?-1:1,a=Math.abs(x),key=stage+':'+k;
+    if(!inY||done[key]||a<(st?280:350)||a>(st?360:420))return;
+    done[key]=true;score+=150;
+    st?statue(k):torch(385*k);
+    const both=done[stage+':-1']&&done[stage+':1'];
+    hints.innerHTML='';
+    if(!both){
+      st?mark(-325*k-10,76,20,10):mark(-385*k-10,-220,20,10);
+      return say(st?'Одну статую встановлено! Клікни на інший край даху.':'Один факел горить! Запали другий з іншого боку храму.');
+    }
+    stage++;
+    if(st){
+      mark(-395,-220,20,10);mark(375,-220,20,10);
+      say('Етап 5: клікни по жовтих мітках ліворуч і праворуч від храму для факелів!','Акротерії — статуї або орнаменти на кутах фронтону, що завершували силует храму.');
+    }else{
+      score+=300;fireworks();
+      say('ПЕРЕМОГА! Храм Акрополя велично відновлено!','Священні жаровні біля входу освітлювали храм уночі та створювали урочисту атмосферу.');
+    }
   }
 }
-
-function resetGame() {
-  score = 0;
-  stage = 1;
-  foundationStep = 0;
-  builtCols =;
-  decorLeft = false;
-  decorRight = false;
-  torchLeft = false;
-  torchRight = false;
-  particles = [];
-  fireworks = [];
-  initStars();
-  updateUI("Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!");
-  document.getElementById("factBox").innerHTML = "<strong>Історична довідка:</strong> Давньогрецькі храми будували за законами суворої симетрії та золотого перетину.";
-}
-
-canvas.addEventListener("click", function(e) {
-  var rect = canvas.getBoundingClientRect();
-  var x = (e.clientX - rect.left) * (canvas.width / rect.width);
-  var y = (e.clientY - rect.top) * (canvas.height / rect.height);
-  handleAction(x, y);
+svg.addEventListener('pointerdown',e=>{
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse());
+  click(p.x,-p.y);
 });
-
-initStars();
-render();
+document.querySelectorAll('[data-s]').forEach(b=>b.onclick=()=>setStyle(+b.dataset.s));
+$('reset').onclick=reset;
+addEventListener('keydown',e=>{
+  if('123'.includes(e.key))setStyle(+e.key);
+  if(e.code=='KeyR')reset();
+});
+reset();
 </script>
 </body>
 </html>
