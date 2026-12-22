@@ -6,124 +6,30 @@
 <title>Античний архітектор: Відновлення Акрополя</title>
 <style>
   * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Tahoma, sans-serif; }
-  body {
-    background-color: #0b0f19;
-    color: #f8fafc;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    min-height: 100vh;
-    padding: 15px;
-  }
-  header {
-    text-align: center;
-    margin-bottom: 12px;
-  }
-  h1 {
-    font-size: 1.6rem;
-    color: #ffca3a;
-    letter-spacing: 1px;
-  }
-  .hud {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    width: 100%;
-    max-width: 900px;
-    background: #161e31;
-    padding: 10px 18px;
-    border-radius: 10px 10px 0 0;
-    border: 1px solid #2a3655;
-    border-bottom: none;
-  }
-  .hud-item { font-weight: bold; font-size: 1rem; }
+  body { background: #0b0f19; color: #f8fafc; display: flex; flex-direction: column; align-items: center; padding: 15px; }
+  h1 { font-size: 1.5rem; color: #ffca3a; margin-bottom: 10px; text-align: center; }
+  .hud { display: flex; justify-content: space-between; width: 100%; max-width: 900px; background: #161e31; padding: 10px 18px; border-radius: 10px 10px 0 0; border: 1px solid #2a3655; border-bottom: none; font-weight: bold; }
   .hud-score { color: #ffca3a; }
   .hud-stage { color: #76b5b0; }
-  .task-banner {
-    width: 100%;
-    max-width: 900px;
-    background: #1e2942;
-    color: #ffffff;
-    text-align: center;
-    padding: 10px;
-    font-size: 1.05rem;
-    font-weight: 600;
-    border-left: 1px solid #2a3655;
-    border-right: 1px solid #2a3655;
-  }
-  canvas {
-    background: #111726;
-    border: 1px solid #2a3655;
-    max-width: 100%;
-    height: auto;
-    cursor: pointer;
-    display: block;
-  }
-  .controls {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-    justify-content: center;
-    width: 100%;
-    max-width: 900px;
-    background: #161e31;
-    padding: 12px;
-    border-radius: 0 0 10px 10px;
-    border: 1px solid #2a3655;
-    border-top: none;
-  }
-  button {
-    padding: 10px 16px;
-    border: none;
-    border-radius: 8px;
-    font-weight: bold;
-    font-size: 0.95rem;
-    cursor: pointer;
-    transition: transform 0.1s, background 0.2s, box-shadow 0.2s;
-  }
-  button:active { transform: scale(0.96); }
+  .task-banner { width: 100%; max-width: 900px; background: #1e2942; text-align: center; padding: 10px; font-weight: 600; border-left: 1px solid #2a3655; border-right: 1px solid #2a3655; }
+  canvas { background: #111726; border: 1px solid #2a3655; max-width: 100%; height: auto; cursor: pointer; display: block; }
+  .controls { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; width: 100%; max-width: 900px; background: #161e31; padding: 12px; border-radius: 0 0 10px 10px; border: 1px solid #2a3655; border-top: none; }
+  button { padding: 9px 14px; border: none; border-radius: 8px; font-weight: bold; font-size: 0.9rem; cursor: pointer; }
   .btn-style { background: #263352; color: #e2e8f0; border: 2px solid transparent; }
-  .btn-style:hover { background: #33446d; }
-  .btn-style.active {
-    background: #1f3a3d;
-    color: #76b5b0;
-    border-color: #76b5b0;
-    box-shadow: 0 0 10px rgba(118, 181, 176, 0.3);
-  }
+  .btn-style.active { background: #1f3a3d; color: #76b5b0; border-color: #76b5b0; }
   .btn-auto { background: #2b593f; color: #d8f3dc; }
-  .btn-auto:hover { background: #387352; }
   .btn-reset { background: #7f1d1d; color: #fecaca; }
-  .btn-reset:hover { background: #991b1b; }
-  .fact-box {
-    width: 100%;
-    max-width: 900px;
-    margin-top: 12px;
-    background: #161e31;
-    border-left: 4px solid #ffca3a;
-    padding: 10px 16px;
-    border-radius: 6px;
-    font-size: 0.95rem;
-    color: #cbd5e1;
-  }
+  .fact-box { width: 100%; max-width: 900px; margin-top: 10px; background: #161e31; border-left: 4px solid #ffca3a; padding: 10px 14px; border-radius: 6px; font-size: 0.9rem; color: #cbd5e1; }
 </style>
 </head>
 <body>
-
-<header>
-  <h1>🏛️ Античний архітектор: Відновлення Акрополя</h1>
-</header>
-
+<h1>🏛️ Античний архітектор: Відновлення Акрополя</h1>
 <div class="hud">
-  <div class="hud-item hud-stage" id="hudStage">Етап: 1 / 5</div>
-  <div class="hud-item hud-score" id="hudScore">Бали: 0</div>
+  <div class="hud-stage" id="hudStage">Етап: 1 / 5</div>
+  <div class="hud-score" id="hudScore">Бали: 0</div>
 </div>
-
-<div class="task-banner" id="taskBanner">
-  Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!
-</div>
-
+<div class="task-banner" id="taskBanner">Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!</div>
 <canvas id="gameCanvas" width="900" height="520"></canvas>
-
 <div class="controls">
   <button class="btn-style active" id="btnStyle1" onclick="setStyle(1)">1. Доричний ордер</button>
   <button class="btn-style" id="btnStyle2" onclick="setStyle(2)">2. Іонічний ордер</button>
@@ -131,10 +37,7 @@
   <button class="btn-auto" onclick="nextStepAuto()">⚡ Зробити наступний крок</button>
   <button class="btn-reset" onclick="resetGame()">🔄 Почати заново</button>
 </div>
-
-<div class="fact-box" id="factBox">
-  <strong>Історична довідка:</strong> Давньогрецькі храми будували за законами суворої симетрії та золотого перетину.
-</div>
+<div class="fact-box" id="factBox"><strong>Історична довідка:</strong> Давньогрецькі храми будували за законами суворої симетрії та золотого перетину.</div>
 <script>
 const canvas = document.getElementById("gameCanvas");
 const ctx = canvas.getContext("2d");
@@ -143,31 +46,27 @@ let score = 0;
 let colStyle = 1;
 let stage = 1;
 let foundationStep = 0;
-const colPositions =;
-let builtCols = [false, false, false, false, false, false];
+const colPositions = new Array(200, 300, 400, 500, 600, 700);
+let builtCols = new Array(0, 0, 0, 0, 0, 0);
 let decorLeft = false;
 let decorRight = false;
 let torchLeft = false;
 let torchRight = false;
-let stars = [];
-let fireworks = [];
+let stars = new Array();
+let fireworks = new Array();
 
 const facts = {
-  1: "Стилобат — ступінчаста кам'яна основа храму, що захищала споруду від вологи та нерівностей ґрунту.",
-  2: "Колони тримали вагу даху. Архітектори робили їх із легким потовщенням посередині (ентазисом) для візуальної гармонії.",
-  3: "Фронтон — трикутний щипець даху, який прикрашали барельєфами та скульптурами олімпійських богів.",
-  4: "Акротерії — декоративні статуї або пальмети на кутах фронтону, що завершували силует храму.",
-  5: "Священні жаровні біля входу освітлювали храм уночі та створювали урочисту атмосферу свята."
+  1: "Стилобат — ступінчаста кам'яна основа храму, що захищала споруду від вологи.",
+  2: "Колони тримали вагу даху. Їх робили з легким потовщенням посередині для краси.",
+  3: "Фронтон — трикутний щипець даху, який прикрашали скульптурами богів.",
+  4: "Акротерії — декоративні статуї на кутах фронтону, що завершували силует храму.",
+  5: "Священні жаровні біля входу освітлювали храм уночі та створювали урочисту атмосферу."
 };
 
 function initStars() {
-  stars = [];
+  stars = new Array();
   for (let i = 0; i < 65; i++) {
-    stars.push({
-      x: Math.random() * 900,
-      y: Math.random() * 380,
-      r: Math.random() * 1.8 + 0.8
-    });
+    stars.push({ x: Math.random() * 900, y: Math.random() * 380, r: Math.random() * 1.8 + 0.8 });
   }
 }
 
@@ -177,36 +76,32 @@ function setStyle(s) {
   document.getElementById("btnStyle2").classList.toggle("active", s === 2);
   document.getElementById("btnStyle3").classList.toggle("active", s === 3);
   const names = { 1: "Доричний", 2: "Іонічний", 3: "Коринфський" };
-  updateUI(`Обрано ${names[s]} ордер! Клікай по підсвічених зонах на сцені.`);
+  updateUI("Обрано " + names[s] + " ордер! Клікай по підсвічених зонах на сцені.");
 }
 
-function updateUI(taskText, factStage = null) {
-  document.getElementById("hudStage").textContent = stage <= 5 ? `Етап: ${stage} / 5` : "Етап: Завершено!";
-  document.getElementById("hudScore").textContent = `Бали: ${score}`;
+function updateUI(taskText, factStage) {
+  document.getElementById("hudStage").textContent = stage <= 5 ? "Етап: " + stage + " / 5" : "Етап: Завершено!";
+  document.getElementById("hudScore").textContent = "Бали: " + score;
   document.getElementById("taskBanner").textContent = taskText;
   if (factStage && facts[factStage]) {
-    document.getElementById("factBox").innerHTML = `<strong>Історична довідка:</strong> ${facts[factStage]}`;
+    document.getElementById("factBox").innerHTML = "<strong>Історична довідка:</strong> " + facts[factStage];
   }
 }
 
-function drawRect(x, y, w, h, fill, stroke = "#7a7267") {
+function drawRect(x, y, w, h, fill, stroke) {
   ctx.fillStyle = fill;
-  ctx.strokeStyle = stroke;
+  ctx.strokeStyle = stroke || "#7a7267";
   ctx.lineWidth = 1.5;
   ctx.fillRect(x, y, w, h);
   ctx.strokeRect(x, y, w, h);
 }
 
-function drawCircle(x, y, r, fill, stroke = "#7a7267") {
+function drawCircle(x, y, r, fill, stroke) {
   ctx.beginPath();
   ctx.arc(x, y, r, 0, Math.PI * 2);
   ctx.fillStyle = fill;
   ctx.fill();
-  if (stroke) {
-    ctx.strokeStyle = stroke;
-    ctx.lineWidth = 1.5;
-    ctx.stroke();
-  }
+  if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 1.5; ctx.stroke(); }
 }
 
 function drawColumn(x, style) {
@@ -214,27 +109,23 @@ function drawColumn(x, style) {
   let mainC = "#f7f3e8", detC = "#dfd7c8", accC = "#bfb6a4";
   if (style === 2) { mainC = "#fdf8e7"; detC = "#f2d16b"; accC = "#c99e26"; }
   if (style === 3) { mainC = "#f2f7f6"; detC = "#76b5b0"; accC = "#488580"; }
-
   drawRect(x - 24, y0 - 12, 48, 12, detC);
   drawRect(x - 17, y0 - 187, 34, 175, mainC);
-
   ctx.strokeStyle = accC;
   ctx.lineWidth = 1.5;
-  [-9, 0, 9].forEach(dx => {
-    ctx.beginPath();
-    ctx.moveTo(x + dx, y0 - 18);
-    ctx.lineTo(x + dx, y0 - 180);
-    ctx.stroke();
-  });
-
+  const offsets = new Array(-9, 0, 9);
+  for (let i = 0; i < offsets.length; i++) {
+    ctx.beginPath(); ctx.moveTo(x + offsets[i], y0 - 18); ctx.lineTo(x + offsets[i], y0 - 180); ctx.stroke();
+  }
   drawRect(x - 22, y0 - 197, 44, 10, detC);
   drawRect(x - 27, y0 - 206, 54, 9, mainC);
-
   if (style === 2) {
     drawCircle(x - 22, y0 - 192, 6, detC, accC);
     drawCircle(x + 22, y0 - 192, 6, detC, accC);
   } else if (style === 3) {
-    [-14, 0, 14].forEach(dx => drawCircle(x + dx, y0 - 192, 4, detC, accC));
+    drawCircle(x - 14, y0 - 192, 4, detC, accC);
+    drawCircle(x, y0 - 192, 4, detC, accC);
+    drawCircle(x + 14, y0 - 192, 4, detC, accC);
   }
 }
 
@@ -242,26 +133,10 @@ function drawRoof() {
   const yTop = 180;
   drawRect(145, yTop - 24, 610, 24, "#e6dec8");
   drawRect(135, yTop - 36, 630, 12, "#dfd7c8");
-
-  ctx.beginPath();
-  ctx.moveTo(125, yTop - 36);
-  ctx.lineTo(450, yTop - 135);
-  ctx.lineTo(775, yTop - 36);
-  ctx.closePath();
-  ctx.fillStyle = "#f7f3e8";
-  ctx.fill();
-  ctx.strokeStyle = "#7a7267";
-  ctx.stroke();
-
-  ctx.beginPath();
-  ctx.moveTo(175, yTop - 42);
-  ctx.lineTo(450, yTop - 118);
-  ctx.lineTo(725, yTop - 42);
-  ctx.closePath();
-  ctx.fillStyle = "#dfd7c8";
-  ctx.fill();
-  ctx.strokeStyle = "#bfb6a4";
-  ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(125, yTop - 36); ctx.lineTo(450, yTop - 135); ctx.lineTo(775, yTop - 36); ctx.closePath();
+  ctx.fillStyle = "#f7f3e8"; ctx.fill(); ctx.strokeStyle = "#7a7267"; ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(175, yTop - 42); ctx.lineTo(450, yTop - 118); ctx.lineTo(725, yTop - 42); ctx.closePath();
+  ctx.fillStyle = "#dfd7c8"; ctx.fill(); ctx.strokeStyle = "#bfb6a4"; ctx.stroke();
 }
 
 function drawDecor(side) {
@@ -283,42 +158,28 @@ function drawTorch(x) {
   drawRect(x - 15, yBase - 12, 30, 12, "#8c8275");
   drawRect(x - 8, yBase - 50, 16, 38, "#a69b8d");
   drawRect(x - 18, yBase - 60, 36, 10, "#d4a017");
-
   const flicker = Math.sin(Date.now() / 100) * 2;
   drawCircle(x, yBase - 72 + flicker, 13, "#ff595e", null);
   drawCircle(x, yBase - 70 + flicker, 8, "#ffca3a", null);
 }
-
 function spawnFireworks() {
-  const colors = ["#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#ff924c", "#c77dff"];
+  const colors = new Array("#ff595e", "#ffca3a", "#8ac926", "#1982c4", "#ff924c", "#c77dff");
   for (let i = 0; i < 8; i++) {
-    fireworks.push({
-      x: 100 + Math.random() * 700,
-      y: 40 + Math.random() * 140,
-      color: colors[Math.floor(Math.random() * colors.length)],
-      size: 22 + Math.random() * 18
-    });
+    fireworks.push({ x: 100 + Math.random() * 700, y: 40 + Math.random() * 140, color: colors[Math.floor(Math.random() * colors.length)], size: 22 + Math.random() * 18 });
   }
 }
 
 function render() {
   ctx.clearRect(0, 0, 900, 520);
-
   ctx.fillStyle = "#fff5cc";
-  stars.forEach(s => {
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.fill();
-  });
-
+  for (let i = 0; i < stars.length; i++) {
+    ctx.beginPath(); ctx.arc(stars[i].x, stars[i].y, stars[i].r, 0, Math.PI * 2); ctx.fill();
+  }
   drawCircle(790, 80, 32, "#f5e6ab", null);
   drawCircle(776, 70, 29, "#111726", null);
-
   drawRect(0, 440, 900, 80, "#1d3325", "#1d3325");
 
-  if (foundationStep === 0) {
-    drawRect(110, 430, 680, 10, "#f0c419", "#d4a017");
-  }
+  if (foundationStep === 0) drawRect(110, 430, 680, 10, "#f0c419", "#d4a017");
   if (foundationStep >= 1) {
     drawRect(110, 422, 680, 18, "#cfc6b8");
     if (foundationStep === 1) drawRect(130, 414, 640, 8, "#f0c419", "#d4a017");
@@ -330,19 +191,17 @@ function render() {
   if (foundationStep >= 3) {
     drawRect(150, 386, 600, 18, "#ede6d6");
     if (stage === 2) {
-      colPositions.forEach((cx, idx) => {
-        if (!builtCols[idx]) drawRect(cx - 18, 378, 36, 8, "#f0c419", "#d4a017");
-      });
+      for (let i = 0; i < colPositions.length; i++) {
+        if (builtCols[i] === 0) drawRect(colPositions[i] - 18, 378, 36, 8, "#f0c419", "#d4a017");
+      }
     }
   }
 
-  builtCols.forEach((built, idx) => {
-    if (built) drawColumn(colPositions[idx], built);
-  });
-
-  if (stage === 3) {
-    drawRect(170, 170, 560, 10, "#f0c419", "#d4a017");
+  for (let i = 0; i < builtCols.length; i++) {
+    if (builtCols[i] > 0) drawColumn(colPositions[i], builtCols[i]);
   }
+
+  if (stage === 3) drawRect(170, 170, 560, 10, "#f0c419", "#d4a017");
   if (stage >= 4) {
     drawRoof();
     if (stage === 4) {
@@ -350,7 +209,6 @@ function render() {
       if (!decorRight) drawRect(765, 134, 20, 10, "#f0c419", "#d4a017");
     }
   }
-
   if (decorLeft) drawDecor("left");
   if (decorRight) drawDecor("right");
 
@@ -361,129 +219,70 @@ function render() {
   if (torchLeft) drawTorch(65);
   if (torchRight) drawTorch(835);
 
-  fireworks.forEach(fw => {
-    ctx.strokeStyle = fw.color;
-    ctx.lineWidth = 2;
+  for (let i = 0; i < fireworks.length; i++) {
+    const fw = fireworks[i];
+    ctx.strokeStyle = fw.color; ctx.lineWidth = 2;
     for (let a = 0; a < 360; a += 30) {
       const rad = (a * Math.PI) / 180;
-      ctx.beginPath();
-      ctx.moveTo(fw.x, fw.y);
-      ctx.lineTo(fw.x + Math.cos(rad) * fw.size, fw.y + Math.sin(rad) * fw.size);
-      ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(fw.x, fw.y); ctx.lineTo(fw.x + Math.cos(rad) * fw.size, fw.y + Math.sin(rad) * fw.size); ctx.stroke();
     }
-  });
-
+  }
   requestAnimationFrame(render);
 }
 
 function handleAction(x, y) {
-  if (stage === 1) {
-    if (x >= 100 && x <= 800 && y >= 370 && y <= 460) {
-      foundationStep++;
-      score += 50;
-      if (foundationStep < 3) {
-        updateUI(`Чудово! Укладено сходинку ${foundationStep} з 3. Клікни ще раз!`);
-      } else {
-        stage = 2;
-        updateUI("Етап 2: Обирай стиль кнопками нижче і клікай по жовтих мітках для колон!", 1);
-      }
-    }
+  if (stage === 1 && x >= 100 && x <= 800 && y >= 370 && y <= 460) {
+    foundationStep++; score += 50;
+    if (foundationStep < 3) updateUI("Чудово! Укладено сходинку " + foundationStep + " з 3. Клікни ще раз!");
+    else { stage = 2; updateUI("Етап 2: Обирай стиль кнопками нижче і клікай по жовтих мітках для колон!", 1); }
   } else if (stage === 2) {
     for (let i = 0; i < colPositions.length; i++) {
-      const cx = colPositions[i];
-      if (!builtCols[i] && Math.abs(x - cx) < 38 && y >= 180 && y <= 400) {
-        builtCols[i] = colStyle;
-        score += 100;
-        const left = builtCols.filter(c => !c).length;
-        if (left > 0) {
-          updateUI(`Колону встановлено! Залишилось: ${left} (можеш змінювати стиль кнопками 1-3)`);
-        } else {
-          stage = 3;
-          updateUI("Етап 3: Клікни по жовтій балці над колонами, щоб звести фронтон!", 2);
-        }
+      if (builtCols[i] === 0 && Math.abs(x - colPositions[i]) < 38 && y >= 180 && y <= 400) {
+        builtCols[i] = colStyle; score += 100;
+        const left = builtCols.filter(function(c) { return c === 0; }).length;
+        if (left > 0) updateUI("Колону встановлено! Залишилось: " + left);
+        else { stage = 3; updateUI("Етап 3: Клікни по жовтій балці над колонами, щоб звести фронтон!", 2); }
         return;
       }
     }
-  } else if (stage === 3) {
-    if (x >= 140 && x <= 760 && y >= 60 && y <= 200) {
-      score += 250;
-      stage = 4;
-      updateUI("Етап 4: Клікни по жовтих мітках на лівому та правому краях даху для статуй!", 3);
-    }
+  } else if (stage === 3 && x >= 140 && x <= 760 && y >= 60 && y <= 200) {
+    score += 250; stage = 4; updateUI("Етап 4: Клікни по жовтих мітках на лівому та правому краях даху для статуй!", 3);
   } else if (stage === 4) {
-    if (!decorLeft && x >= 90 && x <= 170 && y >= 90 && y <= 170) {
-      decorLeft = true;
-      score += 150;
-    } else if (!decorRight && x >= 730 && x <= 810 && y >= 90 && y <= 170) {
-      decorRight = true;
-      score += 150;
-    }
-    if (decorLeft && decorRight) {
-      stage = 5;
-      updateUI("Етап 5: Запали священні факели по краях храму (клікни по жовтих мітках внизу)!", 4);
-    } else if (decorLeft || decorRight) {
-      updateUI("Одну статую встановлено! Клікни на інший край даху.");
-    }
+    if (!decorLeft && x >= 90 && x <= 170 && y >= 90 && y <= 170) { decorLeft = true; score += 150; }
+    else if (!decorRight && x >= 730 && x <= 810 && y >= 90 && y <= 170) { decorRight = true; score += 150; }
+    if (decorLeft && decorRight) { stage = 5; updateUI("Етап 5: Запали факели по краях храму (клікни по жовтих мітках внизу)!", 4); }
+    else if (decorLeft || decorRight) updateUI("Одну статую встановлено! Клікни на інший край даху.");
   } else if (stage === 5) {
-    if (!torchLeft && x >= 30 && x <= 100 && y >= 360 && y <= 450) {
-      torchLeft = true;
-      score += 150;
-    } else if (!torchRight && x >= 800 && x <= 870 && y >= 360 && y <= 450) {
-      torchRight = true;
-      score += 150;
-    }
-    if (torchLeft && torchRight) {
-      stage = 6;
-      score += 300;
-      spawnFireworks();
-      updateUI("🎉 ПЕРЕМОГА! Храм Акрополя велично відновлено! Натисни «Почати заново» для нової гри.", 5);
-    } else if (torchLeft || torchRight) {
-      updateUI("Один факел горить! Запали другий з іншого боку храму.");
-    }
+    if (!torchLeft && x >= 30 && x <= 100 && y >= 360 && y <= 450) { torchLeft = true; score += 150; }
+    else if (!torchRight && x >= 800 && x <= 870 && y >= 360 && y <= 450) { torchRight = true; score += 150; }
+    if (torchLeft && torchRight) { stage = 6; score += 300; spawnFireworks(); updateUI("🎉 ПЕРЕМОГА! Храм Акрополя велично відновлено!", 5); }
+    else if (torchLeft || torchRight) updateUI("Один факел горить! Запали другий з іншого боку храму.");
   }
 }
 
 function nextStepAuto() {
   if (stage === 1) handleAction(450, 420);
-  else if (stage === 2) {
-    const idx = builtCols.findIndex(c => !c);
-    if (idx !== -1) handleAction(colPositions[idx], 300);
-  } else if (stage === 3) handleAction(450, 150);
-  else if (stage === 4) {
-    if (!decorLeft) handleAction(125, 135);
-else if (!decorRight) handleAction(775, 135);
-} else if (stage === 5) {
-if (!torchLeft) handleAction(65, 420);
-else if (!torchRight) handleAction(835, 420);
+  else if (stage === 2) { const idx = builtCols.indexOf(0); if (idx !== -1) handleAction(colPositions[idx], 300); }
+  else if (stage === 3) handleAction(450, 150);
+  else if (stage === 4) { if (!decorLeft) handleAction(125, 135); else if (!decorRight) handleAction(775, 135); }
+  else if (stage === 5) { if (!torchLeft) handleAction(65, 420); else if (!torchRight) handleAction(835, 420); }
 }
-}
+
 function resetGame() {
-score = 0;
-stage = 1;
-foundationStep = 0;
-builtCols = [false, false, false, false, false, false];
-decorLeft = false;
-decorRight = false;
-torchLeft = false;
-torchRight = false;
-fireworks = [];
-initStars();
-updateUI("Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!");
-document.getElementById("factBox").innerHTML = "Історична довідка: Давньогрецькі храми будували за законами суворої симетрії та золотого перетину.";
+  score = 0; stage = 1; foundationStep = 0; builtCols = new Array(0, 0, 0, 0, 0, 0);
+  decorLeft = false; decorRight = false; torchLeft = false; torchRight = false; fireworks = new Array();
+  initStars(); updateUI("Етап 1: Клікни 3 рази по жовтій лінії внизу, щоб укласти фундамент!");
 }
-canvas.addEventListener("click", (e) => {
-const rect = canvas.getBoundingClientRect();
-const scaleX = canvas.width / rect.width;
-const scaleY = canvas.height / rect.height;
-const x = (e.clientX - rect.left) * scaleX;
-const y = (e.clientY - rect.top) * scaleY;
-handleAction(x, y);
+
+canvas.addEventListener("click", function(e) {
+  const rect = canvas.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * (canvas.width / rect.width);
+  const y = (e.clientY - rect.top) * (canvas.height / rect.height);
+  handleAction(x, y);
 });
-window.addEventListener("keydown", (e) => {
-if (e.key === "1") setStyle(1);
-if (e.key === "2") setStyle(2);
-if (e.key === "3") setStyle(3);
-if (e.key === "r" || e.key === "R") resetGame();
-});
+
 initStars();
 render();
+</script>
+</body>
+</html>
